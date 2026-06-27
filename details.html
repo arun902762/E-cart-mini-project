@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Product Details</title>
+</head>
+
+<body>
+
+     <div id="details"></div>
+
+     <script>
+          let id = new URLSearchParams(window.location.search).get("id");
+
+          fetch(`https://dummyjson.com/products/${id}`)
+               .then(res => res.json())
+               .then(product => {
+
+                    document.getElementById("details").innerHTML = `
+                    <img src="${product.thumbnail}" width="300">
+
+                    <h1>${product.title}</h1>
+
+                    <h2>Price: $${product.price}</h2>
+
+                    <p><b>Category:</b> ${product.category}</p>
+
+                    <p><b>Brand:</b> ${product.brand}</p>
+
+                    <p><b>Rating:</b> ${product.rating}</p>
+
+                    <p><b>Stock:</b> ${product.stock}</p>
+
+                    <p><b>Description:</b> ${product.description}</p>
+
+                    <button onclick="window.history.back()">
+                        Back
+                    </button>
+                `;
+               })
+               .catch(err => console.log(err));
+     </script>
+
+</body>
+
+</html>
